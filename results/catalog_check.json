@@ -1,0 +1,75 @@
+{
+ "PHerc0332-7.91um": {
+  "found_from_voxels": [
+   12160,
+   56960
+  ],
+  "catalog": {
+   "window_mode": "u16",
+   "window_u16_min": 12160,
+   "window_u16_max": 56960,
+   "workflow_name": "mask-layers-sam2long-0332-3551-run3",
+   "workflow_creation": "2025-12-18T11:29:49Z"
+  },
+  "all_keys": [
+   "window_mode",
+   "window_u16_max",
+   "window_u16_min",
+   "workflow_creation",
+   "workflow_name"
+  ],
+  "licences": {
+   "20231027191953": "EduceLab Data License",
+   "20231117143551": "EduceLab Data License",
+   "20251211183505": "CC BY-NC 4.0"
+  }
+ },
+ "PHerc1667-3.24um": {
+  "found_from_voxels": [
+   12460,
+   61260
+  ],
+  "catalog": {
+   "window_mode": "u16",
+   "window_u16_min": 12460,
+   "window_u16_max": 61260,
+   "workflow_name": "mask-layers-sam2long-pherc-1667-20231107190228-run6",
+   "workflow_creation": "2025-12-16T16:16:07Z"
+  },
+  "all_keys": [
+   "window_mode",
+   "window_u16_max",
+   "window_u16_min",
+   "workflow_creation",
+   "workflow_name"
+  ],
+  "licences": {
+   "20231107190228": "EduceLab Data License",
+   "20251217075048": "CC BY-NC 4.0"
+  }
+ },
+ "PHerc1667-7.91um": {
+  "found_from_voxels": [
+   12240,
+   59440
+  ],
+  "catalog": {
+   "window_mode": "u16",
+   "window_u16_min": 12240,
+   "window_u16_max": 59440,
+   "workflow_name": "mask-layers-sam2long-1667-1658",
+   "workflow_creation": "2025-12-17T09:37:48Z"
+  },
+  "all_keys": [
+   "window_mode",
+   "window_u16_max",
+   "window_u16_min",
+   "workflow_creation",
+   "workflow_name"
+  ],
+  "licences": {
+   "20231117161658": "EduceLab Data License",
+   "20251217075048": "CC BY-NC 4.0"
+  }
+ }
+}

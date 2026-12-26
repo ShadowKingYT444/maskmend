@@ -1,0 +1,18 @@
+{
+ "unexpected_files": 0,
+ "wrong_metadata": 0,
+ "level0_files": 48,
+ "level0_chunks": 48,
+ "gap_voxels_inside_mask": 32328416,
+ "gap_wrong_values": 0,
+ "gap_nonzero_outside_mask": 0,
+ "kept_voxels": 16941056,
+ "kept_changed": 0,
+ "pyramid_chunks": 12,
+ "pyramid_wrong_voxels": 0,
+ "level1_chunks_with_scroll_per_gap": {
+  "0-382": 108,
+  "9342-9777": 91
+ },
+ "original_missing": 0
+}

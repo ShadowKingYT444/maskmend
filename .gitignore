@@ -1,0 +1,16 @@
+# Made by the program from EduceLab-Scrolls data. Do not commit or share these files.
+patches/
+out/
+work/
+venv/
+.venv/
+.DS_Store
+*.npz
+*.npy
+*.tif
+*.zarr/
+*.jpg
+*.png
+!figures/holdout_7um.png
+__pycache__/
+.pytest_cache/

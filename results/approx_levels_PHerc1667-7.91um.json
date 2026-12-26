@@ -1,0 +1,50 @@
+{
+ "level 0": {
+  "voxels": 1048576,
+  "different_pct": 0.0,
+  "mean_abs_diff": 0.0,
+  "p99": 0.0,
+  "max": 0,
+  "zero_against_nonzero_pct": 0.0
+ },
+ "level 1": {
+  "voxels": 1048576,
+  "different_pct": 0.0,
+  "mean_abs_diff": 0.0,
+  "p99": 0.0,
+  "max": 0,
+  "zero_against_nonzero_pct": 0.0
+ },
+ "level 2": {
+  "voxels": 680625,
+  "different_pct": 10.076179981634526,
+  "mean_abs_diff": 0.17478494031221303,
+  "p99": 4.0,
+  "max": 28,
+  "zero_against_nonzero_pct": 0.13781450872359963
+ },
+ "level 3": {
+  "voxels": 169744,
+  "different_pct": 12.229592798567253,
+  "mean_abs_diff": 0.17567631256480346,
+  "p99": 3.0,
+  "max": 20,
+  "zero_against_nonzero_pct": 0.0011782448864171929
+ },
+ "level 4": {
+  "voxels": 42436,
+  "different_pct": 14.204920350645677,
+  "mean_abs_diff": 0.17720803091714582,
+  "p99": 2.0,
+  "max": 17,
+  "zero_against_nonzero_pct": 0.021208407955509476
+ },
+ "level 5": {
+  "voxels": 10609,
+  "different_pct": 15.062682627957393,
+  "mean_abs_diff": 0.18474879819021586,
+  "p99": 2.0,
+  "max": 15,
+  "zero_against_nonzero_pct": 0.0848336318220379
+ }
+}

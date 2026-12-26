@@ -1,0 +1,45 @@
+{
+ "info": {
+  "window": [
+   12240,
+   59440
+  ],
+  "mask_grid": 4,
+  "chunks_checked": 6,
+  "voxels_equal": 1.0
+ },
+ "result": {
+  "level 0": {
+   "chunks": 18,
+   "voxels": 37748736,
+   "nonzero": 32144588,
+   "different": 34,
+   "unreadable_mask": 34,
+   "max_difference": 4
+  },
+  "level 1": {
+   "chunks": 18,
+   "voxels": 37748736,
+   "nonzero": 22219234,
+   "different": 0,
+   "unreadable_mask": 0,
+   "max_difference": 0
+  },
+  "level 2": {
+   "chunks": 6,
+   "voxels": 12582912,
+   "nonzero": 7023439,
+   "different": 0,
+   "unreadable_mask": 0,
+   "max_difference": 0
+  },
+  "level 3": {
+   "chunks": 3,
+   "voxels": 6291456,
+   "nonzero": 2122680,
+   "different": 0,
+   "unreadable_mask": 0,
+   "max_difference": 0
+  }
+ }
+}

@@ -1,0 +1,78 @@
+scroll,volume,pyramid_level_read,candidates,conclusion
+PHerc0009B,20250521125136-8.640um-1.2m-116keV-masked.zarr,5,[],no gap
+PHerc0009B,20250820154339-2.401um-0.3m-77keV-masked.zarr,5,"[{""z"": [2048, 2144], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [2560, 2784], ""kind"": ""inside"", ""jump"": 0.02}]",nothing or only tracker noise at the ends
+PHerc0009B,20260319104112-2.401um-0.3m-77keV-masked.zarr,5,[],no gap
+PHerc0125,20250821151825-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [0, 736], ""kind"": ""start"", ""jump"": 0.25}, {""z"": [1280, 1504], ""kind"": ""inside"", ""jump"": 0.15}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0125,20261202110721-9.362um-1.2m-113keV-vctomo-pag1000-masked.zarr,5,"[{""z"": [0, 896], ""kind"": ""start"", ""jump"": 0.321}, {""z"": [1280, 1536], ""kind"": ""inside"", ""jump"": 0.158}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0139,20250728140407-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [704, 1472], ""kind"": ""inside"", ""jump"": 0.05}]",nothing or only tracker noise at the ends
+PHerc0139,20250820105138-2.403um-0.2m-77keV-masked.zarr,5,[],no gap
+PHerc0139,20250822062710-2.403um-0.2m-77keV-masked.zarr,5,[],no gap
+PHerc0139,20251107132835-9.362um-1.2m-113keV-pag0-masked.zarr,5,"[{""z"": [0, 1120], ""kind"": ""start"", ""jump"": 0.79}, {""z"": [1280, 1472], ""kind"": ""inside"", ""jump"": 0.06}, {""z"": [1536, 1632], ""kind"": ""inside"", ""jump"": 0.12}, {""z"": [20416, 20448], ""kind"": ""inside"", ""jump"": 0.03}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0139,20251107135911-9.362um-1.2m-113keV-pag50-masked.zarr,5,"[{""z"": [0, 1120], ""kind"": ""start"", ""jump"": 0.79}, {""z"": [1280, 1472], ""kind"": ""inside"", ""jump"": 0.06}, {""z"": [1536, 1632], ""kind"": ""inside"", ""jump"": 0.12}, {""z"": [20416, 20448], ""kind"": ""inside"", ""jump"": 0.03}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0139,20260102150214-2.399um-0.2m-78keV-masked.zarr,5,[],no gap
+PHerc0139,20260319133050-2.403um-0.2m-77keV-masked.zarr,5,[],no gap
+PHerc0139,20260319133554-2.403um-0.2m-77keV-masked.zarr,5,[],no gap
+PHerc0139,20260413113053-1.129um-0.2m-59keV-masked.zarr,5,[],no gap
+PHerc0139,20260930100252-2.399um-0.2m-78keV-masked.zarr,5,[],no gap
+PHerc0172,20241024131838-7.910um-53keV-masked.zarr,5,"[{""z"": [20992, 21024], ""kind"": ""end"", ""jump"": 0.205}]",nothing or only tracker noise at the ends
+PHerc0172,20241024131839-7.910um-53keV-masked.zarr,5,[],no gap
+PHerc0172,20261206143101-7.910um-53keV-vctomo-pag80-masked.zarr,5,[],no gap
+PHerc0175A,20250521115057-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [576, 672], ""kind"": ""inside"", ""jump"": 0.0}, {""z"": [704, 832], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [11776, 12288], ""kind"": ""inside"", ""jump"": 0.02}]",nothing or only tracker noise at the ends
+PHerc0175B,20250521125822-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [224, 320], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [352, 416], ""kind"": ""inside"", ""jump"": 0.05}, {""z"": [608, 640], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [672, 800], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [14496, 15328], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [15360, 15392], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [15424, 15648], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [15744, 15776], ""kind"": ""inside"", ""jump"": 0.06}]",nothing or only tracker noise at the ends
+PHerc0191,20250821151635-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [0, 736], ""kind"": ""start"", ""jump"": 0.18}, {""z"": [1152, 1248], ""kind"": ""inside"", ""jump"": 0.18}, {""z"": [1408, 1504], ""kind"": ""inside"", ""jump"": 0.18}, {""z"": [1664, 1792], ""kind"": ""inside"", ""jump"": 0.01}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0211,20250821151803-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [0, 736], ""kind"": ""start"", ""jump"": 0.28}, {""z"": [1408, 1440], ""kind"": ""inside"", ""jump"": 0.06}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0257,20250821151750-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [0, 736], ""kind"": ""start"", ""jump"": 0.26}, {""z"": [1024, 1120], ""kind"": ""inside"", ""jump"": 0.05}, {""z"": [1408, 1504], ""kind"": ""inside"", ""jump"": 0.27}, {""z"": [1664, 1760], ""kind"": ""inside"", ""jump"": 0.26}, {""z"": [18400, 18656], ""kind"": ""inside"", ""jump"": 0.01}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0268,20251110183117-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [768, 1088], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [13824, 13920], ""kind"": ""inside"", ""jump"": 0.13}]",nothing or only tracker noise at the ends
+PHerc0306B,20250521133212-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [224, 256], ""kind"": ""inside"", ""jump"": 0.07}, {""z"": [544, 672], ""kind"": ""inside"", ""jump"": 0.01}]",nothing or only tracker noise at the ends
+PHerc0306B,20261202112005-8.640um-1.2m-116keV-vctomo-pag1000-masked.zarr,5,"[{""z"": [224, 256], ""kind"": ""inside"", ""jump"": 0.069}, {""z"": [544, 672], ""kind"": ""inside"", ""jump"": 0.01}]",nothing or only tracker noise at the ends
+PHerc0332,20231027191953-3.240um-53keV-masked.zarr,5,[],no gap
+PHerc0332,20231117143551-7.910um-53keV-masked.zarr,4,"[{""z"": [0, 368], ""kind"": ""start"", ""jump"": 0.58}, {""z"": [9344, 9792], ""kind"": ""end"", ""jump"": 0.5}]","both ends blank, original public: repaired here"
+PHerc0332,20231201141544-3.240um-70keV-masked.zarr,5,[],no gap
+PHerc0332,20251211183505-2.399um-0.2m-78keV-masked.zarr,5,[],no gap
+PHerc0343,20250521140437-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [1280, 1312], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [1408, 1440], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [1472, 1536], ""kind"": ""inside"", ""jump"": 0.04}, {""z"": [16704, 17088], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [17504, 17536], ""kind"": ""inside"", ""jump"": 0.07}]",nothing or only tracker noise at the ends
+PHerc0343P,20250521134555-8.640um-1.2m-116keV-masked.zarr,4,[],no gap
+PHerc0343P,20260304131111-2.215um-0.4m-111keV-masked.zarr,5,[],no gap
+PHerc0358,20250821151737-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [0, 352], ""kind"": ""start"", ""jump"": 0.19}, {""z"": [768, 864], ""kind"": ""inside"", ""jump"": 0.17}, {""z"": [14080, 14304], ""kind"": ""inside"", ""jump"": 0.15}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0483A,20250521140913-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [544, 576], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [14816, 14848], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [14912, 14944], ""kind"": ""inside"", ""jump"": 0.06}, {""z"": [15008, 15104], ""kind"": ""inside"", ""jump"": 0.04}, {""z"": [15296, 15392], ""kind"": ""inside"", ""jump"": 0.03}]",nothing or only tracker noise at the ends
+PHerc0483B,20251124083638-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [0, 992], ""kind"": ""start"", ""jump"": 0.37}, {""z"": [1152, 1376], ""kind"": ""inside"", ""jump"": 0.03}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0490A,20250521151210-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [192, 224], ""kind"": ""inside"", ""jump"": 0.0}, {""z"": [512, 544], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [992, 1472], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [10816, 10880], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [10912, 11040], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [11168, 11360], ""kind"": ""inside"", ""jump"": 0.01}]",nothing or only tracker noise at the ends
+PHerc0490B,20250521151215-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [576, 1056], ""kind"": ""inside"", ""jump"": 0.05}, {""z"": [1088, 1472], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [9408, 9952], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [9984, 10144], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [10208, 10336], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [10368, 10496], ""kind"": ""inside"", ""jump"": 0.01}]",nothing or only tracker noise at the ends
+PHerc0500P2,20250526151718-2.215um-0.4m-111keV-masked.zarr,5,[],no gap
+PHerc0500P2,20250528085330-4.317um-1.2m-111keV-masked.zarr,5,"[{""z"": [1952, 2080], ""kind"": ""inside"", ""jump"": 0.03}]",nothing or only tracker noise at the ends
+PHerc0500P2,20250820143440-9.362um-1.2m-113keV-masked.zarr,4,"[{""z"": [6400, 6512], ""kind"": ""inside"", ""jump"": 0.91}, {""z"": [7040, 7072], ""kind"": ""end"", ""jump"": 2.86}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0500P2,20250821110041-0.550um-0.1m-65keV-masked.zarr,5,[],no gap
+PHerc0800,20250521135224-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [704, 832], ""kind"": ""inside"", ""jump"": 0.07}, {""z"": [1280, 1536], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [23136, 23456], ""kind"": ""inside"", ""jump"": 0.01}, {""z"": [23648, 23744], ""kind"": ""inside"", ""jump"": 0.02}]",nothing or only tracker noise at the ends
+PHerc0813,20250821151723-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [0, 1504], ""kind"": ""start"", ""jump"": 0.2}, {""z"": [1664, 1696], ""kind"": ""inside"", ""jump"": 0.02}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0814,20250804134230-9.362um-1.2m-113keV-masked.zarr,5,[],no gap
+PHerc0814,20260309142202-2.399um-0.2m-78keV-masked.zarr,5,[],no gap
+PHerc0814,20260521123630-1.129um-0.2m-59keV-masked.zarr,5,[],no gap
+PHerc0826,20250821151701-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [768, 864], ""kind"": ""inside"", ""jump"": 0.31}, {""z"": [1280, 1312], ""kind"": ""inside"", ""jump"": 0.05}, {""z"": [16640, 16736], ""kind"": ""inside"", ""jump"": 0.08}, {""z"": [16896, 16928], ""kind"": ""end"", ""jump"": 0.26}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc0841,20250821151531-9.366um-1.2m-113keV-masked.zarr,5,[],no gap
+PHerc0841,20260319124803-2.403um-0.2m-77keV-masked.zarr,5,[],no gap
+PHerc0846A,20250728152254-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [992, 1568], ""kind"": ""inside"", ""jump"": 0.03}]",nothing or only tracker noise at the ends
+PHerc0846A,20260319102732-2.403um-0.2m-77keV-masked.zarr,5,[],no gap
+PHerc0846B,20250804142305-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [13632, 13952], ""kind"": ""end"", ""jump"": 0.24}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc1203,20250820131727-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [0, 736], ""kind"": ""start"", ""jump"": 0.21}, {""z"": [1280, 1504], ""kind"": ""inside"", ""jump"": 0.19}, {""z"": [18816, 18912], ""kind"": ""inside"", ""jump"": 0.02}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc1203,20260319130212-2.403um-0.2m-77keV-masked.zarr,5,[],no gap
+PHerc1218,20250521120456-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [1024, 1056], ""kind"": ""inside"", ""jump"": 0.02}]",nothing or only tracker noise at the ends
+PHerc1299,20260309130042-2.399um-0.2m-78keV-masked.zarr,5,[],no gap
+PHerc1447,20250521151220-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [928, 960], ""kind"": ""inside"", ""jump"": 0.08}, {""z"": [1344, 1568], ""kind"": ""inside"", ""jump"": 0.03}, {""z"": [23200, 23392], ""kind"": ""inside"", ""jump"": 0.04}, {""z"": [23776, 23840], ""kind"": ""inside"", ""jump"": 0.06}]",nothing or only tracker noise at the ends
+PHerc1451,20250521151225-8.640um-1.2m-116keV-masked.zarr,5,"[{""z"": [992, 1024], ""kind"": ""inside"", ""jump"": 0.03}]",nothing or only tracker noise at the ends
+PHerc1451,20260319101107-2.399um-0.2m-78keV-masked.zarr,5,[],no gap
+PHerc1545,20250821151648-9.362um-1.2m-113keV-masked.zarr,5,"[{""z"": [0, 736], ""kind"": ""start"", ""jump"": 0.31}, {""z"": [1280, 1440], ""kind"": ""inside"", ""jump"": 0.06}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHerc1667,20231107190228-3.240um-88keV-masked.zarr,5,"[{""z"": [128, 256], ""kind"": ""inside"", ""jump"": 0.02}, {""z"": [512, 608], ""kind"": ""inside"", ""jump"": 0.13}, {""z"": [1792, 2272], ""kind"": ""inside"", ""jump"": 0.65}, {""z"": [2432, 2784], ""kind"": ""inside"", ""jump"": 0.79}, {""z"": [11136, 11232], ""kind"": ""inside"", ""jump"": 1.11}, {""z"": [19328, 19552], ""kind"": ""inside"", ""jump"": 1.02}]","blank slabs, original public: repaired here"
+PHerc1667,20231117161658-7.910um-53keV-masked.zarr,4,"[{""z"": [0, 1904], ""kind"": ""start"", ""jump"": 1.04}, {""z"": [4224, 4592], ""kind"": ""inside"", ""jump"": 1.09}, {""z"": [10368, 11184], ""kind"": ""end"", ""jump"": 0.66}]","blank slabs, original public: repaired here"
+PHerc1667,20251217075048-2.399um-0.2m-78keV-masked.zarr,5,"[{""z"": [1536, 1632], ""kind"": ""inside"", ""jump"": 0.08}, {""z"": [1792, 2400], ""kind"": ""inside"", ""jump"": 0.02}]",nothing or only tracker noise at the ends
+PHerc1667,20260323082859-1.129um-0.2m-59keV-masked.zarr,5,[],no gap
+PHercMAN5,20260311104824-2.399um-0.2m-78keV-masked.zarr,5,[],no gap
+PHercMANB,20260323091048-2.399um-0.2m-78keV-masked.zarr,5,[],no gap
+PHercMANBp,20251216152116-2.399um-0.2m-78keV-masked.zarr,5,"[{""z"": [0, 1760], ""kind"": ""start"", ""jump"": 0.94}, {""z"": [2176, 2240], ""kind"": ""inside"", ""jump"": 0.02}]","mask area jumps near an end (often the sample holder is inside the mask); no public original to compare"
+PHercMANBp,20260427100434-1.129um-0.2m-59keV-masked.zarr,5,[],no gap
+PHercParis3,20260427095331-2.400um-0.2m-78keV-masked.zarr,5,[],no gap
+PHercParis4,20230205180739-7.910um-54keV-masked.zarr,5,[],no gap
+PHercParis4,20230206171837-7.910um-54keV-masked.zarr,5,[],no gap
+PHercParis4,20260310170716-45.532um-11.0m-74keV-masked.zarr,4,"[{""z"": [0, 144], ""kind"": ""start"", ""jump"": 0.18}]",nothing or only tracker noise at the ends
+PHercParis4,20260310173927-45.532um-11.0m-110keV-masked.zarr,4,[],no gap
+PHercParis4,20260323153942-2.400um-0.2m-137keV-masked.zarr,5,[],no gap
+PHercParis4,20260411134726-2.400um-0.2m-78keV-masked.zarr,5,[],no gap
+PHercParis4,20260608103018-1.129um-0.2m-78keV-masked.zarr,5,[],no gap

@@ -1,0 +1,22 @@
+{
+ "unexpected_files": 0,
+ "wrong_metadata": 0,
+ "level0_files": 230,
+ "level0_chunks": 230,
+ "gap_voxels_inside_mask": 316995840,
+ "gap_wrong_values": 0,
+ "gap_nonzero_outside_mask": 0,
+ "kept_voxels": 98238464,
+ "kept_changed": 0,
+ "pyramid_chunks": 36,
+ "pyramid_wrong_voxels": 0,
+ "level1_chunks_with_scroll_per_gap": {
+  "28-252": 65,
+  "508-764": 318,
+  "1788-2300": 1268,
+  "2428-2812": 1002,
+  "11132-11260": 641,
+  "19324-19580": 1181
+ },
+ "original_missing": 0
+}

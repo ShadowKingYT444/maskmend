@@ -1,0 +1,16 @@
+{
+ "expected_chunks": 2151,
+ "missing_chunks": 0,
+ "unexpected_files": 0,
+ "wrong_metadata": 0,
+ "level0_files": 1829,
+ "level0_chunks": 1829,
+ "gap_voxels_inside_mask": 2474161024,
+ "gap_wrong_values": 0,
+ "gap_nonzero_outside_mask": 0,
+ "kept_voxels": 957964288,
+ "kept_changed": 0,
+ "pyramid_chunks": 322,
+ "pyramid_wrong_voxels": 0,
+ "ok": true
+}

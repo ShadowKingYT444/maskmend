@@ -1,0 +1,36 @@
+[
+ {
+  "file": "20231027191953-to-20231117143551-r1",
+  "landmarks": 8,
+  "rms_voxel": 1.1262295035173424,
+  "recorded": null,
+  "inverse_error_voxel": 9.099386826154683e-13
+ },
+ {
+  "file": "20251211183505-to-20231117143551-r2",
+  "landmarks": 435,
+  "rms_voxel": 0.748873526203188,
+  "recorded": 1.3406,
+  "recorded_deformation": {},
+  "rms_voxel_without_affine": 1.3150433040794052,
+  "shift_from_affine_voxel": 1.075597000220768,
+  "inverse_error_voxel": 9.591805755046449e-07
+ },
+ {
+  "file": "20231107190228-to-20231117161658-r1",
+  "landmarks": 5,
+  "rms_voxel": 1.6936397218003114,
+  "recorded": null,
+  "inverse_error_voxel": 2.0344862341713998e-12
+ },
+ {
+  "file": "20251217075048-to-20231117161658-r2",
+  "landmarks": 342,
+  "rms_voxel": 0.38512762712643384,
+  "recorded": 0.759,
+  "recorded_deformation": {},
+  "rms_voxel_without_affine": 0.825568815435247,
+  "shift_from_affine_voxel": 0.764900787077116,
+  "inverse_error_voxel": 9.480121895836785e-09
+ }
+]

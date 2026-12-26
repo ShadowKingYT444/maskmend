@@ -1,0 +1,26 @@
+{
+ "name": "PHerc0332-7.91um",
+ "voxel_um": 7.91,
+ "masked": "https://data.aws.ash2txt.org/samples/PHerc0332/volumes/20231117143551-7.910um-53keV-masked.zarr",
+ "original": "https://dl.ash2txt.org/full-scrolls/Scroll3/PHerc332.volpkg/volumes/20231117143551",
+ "source": {
+  "masked": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0332/volumes/20251211183505-2.399um-0.2m-78keV-masked.zarr",
+  "transforms": [
+   [
+    "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0332/transforms/20251211183505-to-20231117143551-r2/fit/transform.json",
+    "inv"
+   ]
+  ],
+  "also": [
+   {
+    "masked": "https://data.aws.ash2txt.org/samples/PHerc0332/volumes/20231027191953-3.240um-53keV-masked.zarr",
+    "transforms": [
+     [
+      "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0332/transforms/20231027191953-to-20231117143551-r1/fit/transform.json",
+      "inv"
+     ]
+    ]
+   }
+  ]
+ }
+}

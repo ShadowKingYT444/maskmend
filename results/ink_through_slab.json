@@ -1,0 +1,88 @@
+{
+ "pair": "PHerc1667-7.91um",
+ "segment": "w018",
+ "gap": [
+  4222,
+  4606
+ ],
+ "row0": 7380,
+ "col0": 20,
+ "size": 1200,
+ "layers": 28,
+ "label_px": 183469,
+ "label_px_in_gap": 118039,
+ "um_per_px": 7.91,
+ "published_against_original": {
+  "inside_slab": {
+   "pixels": 417979,
+   "mean_abs_diff": 0.22552354633808136,
+   "p99": 0.7372549176216125,
+   "max": 0.8196078538894653
+  },
+  "inside_slab_64px_at_edge": {
+   "pixels": 151801,
+   "mean_abs_diff": 0.13907557725906372,
+   "p99": 0.5490196347236633,
+   "max": 0.5960784554481506
+  },
+  "outside_slab_64px_at_edge": {
+   "pixels": 131044,
+   "mean_abs_diff": 0.11256192624568939,
+   "p99": 0.49803921580314636,
+   "max": 0.5647059082984924
+  },
+  "elsewhere": {
+   "pixels": 668977,
+   "mean_abs_diff": 0.005343412049114704,
+   "p99": 0.12156862020492554,
+   "max": 0.3529411852359772
+  }
+ },
+ "repaired_against_original": {
+  "inside_slab": {
+   "pixels": 417979,
+   "mean_abs_diff": 0.0010226801969110966,
+   "p99": 0.0313725471496582,
+   "max": 0.12941178679466248
+  },
+  "inside_slab_64px_at_edge": {
+   "pixels": 151801,
+   "mean_abs_diff": 0.0027993822004646063,
+   "p99": 0.07450979948043823,
+   "max": 0.12941178679466248
+  },
+  "outside_slab_64px_at_edge": {
+   "pixels": 131044,
+   "mean_abs_diff": 0.0018244433449581265,
+   "p99": 0.06666666269302368,
+   "max": 0.11372548341751099
+  },
+  "elsewhere": {
+   "pixels": 668977,
+   "mean_abs_diff": 0.001567186671309173,
+   "p99": 0.04313725233078003,
+   "max": 0.21960783004760742
+  }
+ },
+ "average_precision_in_slab": {
+  "published": 0.23412591236774632,
+  "repaired": 0.6853797518492697,
+  "original": 0.6831216787348935
+ },
+ "average_precision_window": {
+  "published": 0.13522542789929062,
+  "repaired": 0.3951440078567172,
+  "original": 0.3967283420636042
+ },
+ "ink_pixels_above_0.5_in_slab": {
+  "published": 1022,
+  "repaired": 71523,
+  "original": 71870
+ },
+ "zero_voxels_in_slab_pct": {
+  "published": 99.70835855389865,
+  "repaired": 0.3660470980599504,
+  "original": 0.3660470980599504
+ },
+ "label_share_in_slab": 0.28240413992090513
+}

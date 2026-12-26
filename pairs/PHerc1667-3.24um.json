@@ -1,0 +1,13 @@
+{
+ "name": "PHerc1667-3.24um",
+ "voxel_um": 3.24,
+ "masked": "https://data.aws.ash2txt.org/samples/PHerc1667/volumes/20231107190228-3.240um-88keV-masked.zarr",
+ "original": "https://dl.ash2txt.org/full-scrolls/Scroll4/PHerc1667.volpkg/volumes_zarr/20231107190228.zarr",
+ "source": {
+  "masked": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr",
+  "transforms": [
+   ["https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/transforms/20231107190228-to-20231117161658-r1/fit/transform.json", "fwd"],
+   ["https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1667/transforms/20251217075048-to-20231117161658-r2/fit/transform.json", "inv"]
+  ]
+ }
+}

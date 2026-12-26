@@ -1,0 +1,17 @@
+# Versions used for the numbers in results/. The tool itself needs only the packages in the README.
+numpy==2.5.5
+scipy==1.18.1
+requests==2.34.2
+numcodecs==0.16.6
+zarr==3.4.2
+tifffile==2026.12.12
+opencv-python-headless==5.1.0.95
+pandas==3.1.2
+pyarrow==27.0.0
+matplotlib==3.11.2
+huggingface_hub==2.8.0
+imagecodecs==2026.11.11
+scikit-learn==1.10.0
+fsspec==2026.9.0
+aiohttp==3.14.5
+pytest==9.2.0
