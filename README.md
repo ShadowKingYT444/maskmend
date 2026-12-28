@@ -13,7 +13,7 @@ In three public masked volumes, whole slabs of the scroll are blank: the origina
 | Zero voxels on surface w018, inside the middle slab | 99.7 % | 0.4 % | 0.4 % |
 | Average precision of one public ink model there (chance is 0.28) | 0.234 | 0.685 | 0.683 |
 
-**nerln** reported the blank bands of PHerc. 1667 first (villa issue #3146, 25 December 2026), and wrote that masking the originals again may be enough. This is that repair, finished and measured. It adds the blank scroll ends, slices where the mask follows a wrong object, and PHerc. 332.
+**nerln** reported the blank bands of PHerc. 1667 first (villa issue #3146, 25 December 2026), and wrote that masking the originals again may be enough. This is that repair, finished and measured. It adds the blank scroll ends, slices where the mask follows a wrong object, and PHerc. 332. [Other people](#other-repairs-of-the-same-fault) published repairs of the inner bands in the same days.
 
 ## Quick start
 
@@ -92,6 +92,19 @@ Papyrus lost: papyrus that the repair cuts away. Extra: bright material outside 
 **Why not simply use the unmasked original?** You can, if you know about the fault. The repair is not better than the original. It makes the volume complete that the official data browser lists and that existing programs use ([more](DETAILS.md#why-not-use-the-unmasked-original)).
 
 Old results are not damaged: the public ink maps come from finer scans, and to read PHerc. 1667 itself, use the 2.4 µm scan. The 7.91 µm volume matters as training data with labels, close to the resolution of most unread scrolls.
+
+## Other repairs of the same fault
+
+Three other projects appeared between 25 and 27 December 2026. We made `maskmend` without them. This table follows their READMEs of 28 December 2026; we did not run their code.
+
+| Project | What it gives | Scroll border in the blank slices | Blank scroll ends and PHerc. 332 |
+|---|---|---|---|
+| **maskmend** | the complete volume as one zarr, for 3 volumes | estimated for every blank slice, from another scan | yes: 17 of the 20.7 percentage points at 7.91 µm are at the ends |
+| [pherc1667-bands](https://github.com/ckchmod/pherc1667-bands) (ckchmod, 25 December) | a zarr overlay for the five inner bands of PHerc. 1667 | left blank where it is uncertain | not mentioned |
+| [pherc1667-profiles](https://github.com/NicholasWierenga/vesuvius-pherc1667-profiles) (NicholasWierenga) | voxel profiles along six public traces; builds on pherc1667-bands | left blank where it is uncertain | not mentioned |
+| [pherc1667-rescue](https://github.com/sqa2022/pherc1667-rescue) (sqa2022, 27 December) | crops and surface profiles in the five inner bands | a careful rule at chosen places near the border | not mentioned |
+
+**Which one to use?** If you need only the inside of the five bands and no wrong voxel at the border, use pherc1667-bands or pherc1667-rescue: with their careful settings they report no or almost no wrong voxels in their tests, and they leave a part of the border blank. Our outline covers the whole slice, but it is an estimate: it also keeps some material outside the published mask (0.13 to 0.75 % of the papyrus lost, 0.19 to 0.54 % extra in the tests above). If you need the scroll ends, PHerc. 332 or a complete volume, use `maskmend`.
 
 ## Limits
 
