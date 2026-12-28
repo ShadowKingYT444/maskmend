@@ -117,7 +117,7 @@ Three other projects appeared between 25 and 27 December 2026. We made `maskmend
 
 ## Licence and data
 
-Code, texts and tables of numbers: MIT. **The scan data are not part of this package.** The official catalog gives two licences for the scans that the program reads:
+Code, texts and tables of numbers: MIT ([LICENSE](LICENSE), [NOTICE.md](NOTICE.md)). **The scan data are not part of this package.** The official catalog gives two licences for the scans that the program reads:
 
 | Scans | Licence |
 |---|---|
