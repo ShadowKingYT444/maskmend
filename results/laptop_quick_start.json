@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-27",
+  "tested_commit": "5801f18aa17e9c8be99b387a906f0f5414b8a351",
+  "operator": "Codex (AI)",
+  "cpu": "Intel Core i7-12650H",
+  "logical_cpu_limit": 4,
+  "os": "Linux",
+  "python": "3.14.4",
+  "runs": 1,
+  "timing": "Wall time for the entire command, excluding installation and queue time.",
+  "volume": "PHerc1667-7.91um",
+  "surface": "w018",
+  "z_start": 4222,
+  "z_stop_exclusive": 4606,
+  "mask": {
+    "command": "python -m maskmend mask pairs/PHerc1667-7.91um.json -o patches/PHerc1667-7.91um.npz --z 4222 4606",
+    "elapsed_seconds": 195.62,
+    "exit_status": 0,
+    "peak_rss_kib": 782172,
+    "download_gb": 1.94
+  },
+  "picture": {
+    "command": "python -m maskmend picture patches/PHerc1667-7.91um.npz -o out/slab.png",
+    "elapsed_seconds": 32.36,
+    "exit_status": 0,
+    "peak_rss_kib": 596908,
+    "download_gb": 0.73
+  },
+  "nearest_voxel_sampling": {
+    "pixels_in_slab": 418657,
+    "zero_in_slab_pct": {
+      "published": 100.0,
+      "repaired": 1.84,
+      "original": 1.84
+    },
+    "repaired_equals_original_pct": 100.0,
+    "published_equals_original_outside_slab_pct": 100.0
+  },
+  "displayed_pixels_different_excluding_titles": 0,
+  "observation": "The black band in the published panel disappeared in the repaired panel. The repaired and original panels matched in this window."
+}

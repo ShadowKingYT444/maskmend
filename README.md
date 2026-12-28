@@ -33,6 +33,8 @@ python -m maskmend picture patches/PHerc1667-7.91um.npz -o out/slab.png
 
 Measured in a new folder with a new environment, on 2 cores of a 4-core cloud machine with other jobs beside it (load 3 to 7). `picture` also prints the zeros in the slab: 100 % published, 1.8 % repaired, 1.8 % original. It reads single voxels; the table above uses values between voxels, so it shows 0.4 %.
 
+**Laptop check, 27 December 2026.** On a Linux laptop with an Intel Core i7-12650H limited to four logical CPUs, Codex ran `mask` in 195.62 s and `picture` in 32.36 s. The black band disappeared. The repaired and original panels matched pixel for pixel in this window. Of 418,657 sampled positions in the gap, 100% were zero in the published scan and 1.84% were zero in both the repair and the original. [Commands and measurements](results/laptop_quick_start.json)
+
 Read the repaired volume in Python. Chunks in the slabs are computed when you read them:
 
 ```python
@@ -84,6 +86,7 @@ Papyrus lost: papyrus that the repair cuts away. Extra: bright material outside 
 
 - **Labels** ([`stos`](https://huggingface.co/buckets/scrollprize/datasets/tree/stos) data set): 43,825 of 432,544 public ink-stroke points (10.1 %) lie on zeros in the published volume, 0.0 % after the repair (118 of 1,349 strokes).
 - **Surfaces:** 19 public surfaces cross the blank slabs with 284 cm² (of 1,345 cm²). The published volume shows nothing of it, the repaired volume 209 cm² (73 %; outside the slabs the published mask shows 86 %). The rest stays blank mostly because the traced surfaces run on outside the scroll. Of 96 random points there, 75 lie in air, 20 on the smooth wrapping film or another solid block, and 1 on papyrus (judged by eye by the AI assistant that wrote this tool).
+  A [second AI review of the first 24 points](results/still_blank_review_24.csv) agreed on all 24 labels (21 air, 3 film). The reviewer had already seen the first nine labels. No human review was performed.
 - **Ink map:** one public ink model on one window of surface w018. The rule for the window was written, and corrected once, before we saw any ink map ([details](DETAILS.md#the-ink-map)). Inside the slab, the average precision against the public ink label is 0.234 for the published volume (chance is 0.28), 0.685 for the repaired volume and 0.683 for the unmasked original.
 
 **Why not simply use the unmasked original?** You can, if you know about the fault. The repair is not better than the original. It makes the volume complete that the official data browser lists and that existing programs use ([more](DETAILS.md#why-not-use-the-unmasked-original)).
