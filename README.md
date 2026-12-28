@@ -1,129 +1,156 @@
-# maskmend: get back the blank slabs of masked scroll volumes
+# maskmend
 
-In three public masked volumes, whole slabs of the scroll are blank: the original scan shows papyrus there, the masked volume almost only zeros. A program that reads them gets no error. In the 7.91 µm volume of PHerc. 1667:
+Repair blank bands in masked CT scans of the Herculaneum scrolls.
 
-- **20.7 % of the papyrus of the scroll is blank**: 15.0 % at the start, 3.8 % in the middle, 2.0 % at the end.
-- **One in ten public ink-stroke points lies on zeros** (10.1 %). They are all in the middle slab, so this is a part of the same loss, not a second one.
+[Quick start](#quick-start) · [Affected scans](#affected-scans) · [Accuracy](#how-close-is-the-repair) · [Other repairs](#other-repairs-of-the-same-fault) · [Data licence](#licence-and-data)
 
-`maskmend` finds these slabs, rebuilds the mask in them from another public scan, and gives you one complete volume.
+On slice 4400 of PHerc. 1667, the [Python example below](#read-the-repair-in-python) reads a patch a thousand pixels across. The published volume returns a million zeros without a single error. In the original scan, you can still see the papyrus.
 
-| PHerc. 1667, 7.91 µm | Published volume | Repaired | Unmasked original |
-|---|---|---|---|
-| Public ink-stroke points on zeros | 10.1 % | 0.0 % | 0.0 % |
-| Zero voxels on surface w018, inside the middle slab | 99.7 % | 0.4 % | 0.4 % |
-| Average precision of one public ink model there (chance is 0.28) | 0.234 | 0.685 | 0.683 |
+The problem is the mask, the outline that tells the software which parts of the scan to keep. `maskmend` borrows that outline from a finer scan of the same scroll and fits it to the intact slices around the gap. The **CT values come from the original scan**. You can read the result as one Zarr volume.
 
-**nerln** reported the blank bands of PHerc. 1667 first (villa issue #3146, 25 December 2026), and wrote that masking the originals again may be enough. This is that repair, finished and measured. It adds the blank scroll ends, slices where the mask follows a wrong object, and PHerc. 332. [Other people](#other-repairs-of-the-same-fault) published repairs of the inner bands in the same days.
+In the 7.91 µm volume, **20.7 % of the papyrus of the scroll is blank**. Most of the loss is at the ends. The smaller gap in the middle cuts through one in ten labelled ink points.
 
 ## Quick start
 
-You need Python 3.12 or newer. This package holds no scan data and no pictures of the scrolls: the program makes them on your computer from the public servers. First read the [licence of the data](#licence-and-data).
+Try the middle gap first. You'll need **Python 3.12+** and about **2.7 GB** of downloads. Read and accept the [data licence](#licence-and-data) before running the example.
 
 ```bash
-git clone https://github.com/ShadowKingYT444/maskmend && cd maskmend
-pip install numpy scipy opencv-python-headless "zarr>=3" requests numcodecs tifffile imagecodecs
-python -m maskmend mask pairs/PHerc1667-7.91um.json -o patches/PHerc1667-7.91um.npz --z 4222 4606
+git clone https://github.com/ShadowKingYT444/maskmend
+cd maskmend
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy scipy opencv-python-headless "zarr>=3" requests numcodecs tifffile imagecodecs
+```
+
+Rebuild the mask for slices 4222 through 4605, then draw the same patch of surface w018 three ways.
+
+```bash
+python -m maskmend mask pairs/PHerc1667-7.91um.json \
+  -o patches/PHerc1667-7.91um.npz --z 4222 4606
 python -m maskmend picture patches/PHerc1667-7.91um.npz -o out/slab.png
 ```
 
-| Step | Time | Download | Memory |
-|---|---|---|---|
-| `mask`: the mask of the middle slab | 4 to 6 min | 1.9 GB | 0.8 GB |
-| `picture`: 9.5 x 9.5 mm of surface w018, published (a black band), repaired and original side by side | 15 s | 0.7 GB | 0.5 GB |
+Open **`out/slab.png`**. Look between the orange lines. The left panel has a black band. In the middle panel you should see the same texture as in the original on the right.
 
-Measured in a new folder with a new environment, on 2 cores of a 4-core cloud machine with other jobs beside it (load 3 to 7). `picture` also prints the zeros in the slab: 100 % published, 1.8 % repaired, 1.8 % original. It reads single voxels; the table above uses values between voxels, so it shows 0.4 %.
+| Published mask | Repaired mask | Unmasked original |
+|---:|---:|---:|
+| 100% zero values | 1.84% zero values | 1.84% zero values |
 
-**Laptop check, 27 December 2026.** On a Linux laptop with an Intel Core i7-12650H limited to four logical CPUs, Codex ran `mask` in 195.62 s and `picture` in 32.36 s. The black band disappeared. The repaired and original panels matched pixel for pixel in this window. Of 418,657 sampled positions in the gap, 100% were zero in the published scan and 1.84% were zero in both the repair and the original. [Commands and measurements](results/laptop_quick_start.json)
+These percentages cover 418,657 points in the gap, sampled at the nearest voxel. The repaired and original panels matched pixel for pixel in this window.
 
-Read the repaired volume in Python. Chunks in the slabs are computed when you read them:
+<details>
+<summary>Download size, timings and memory</summary>
+
+| Command | Download | Laptop | Cloud CPU | Cloud peak memory |
+|---|---:|---:|---:|---:|
+| `mask` | 1.94 GB | 195.62 s | 4–6 min | 0.8 GB |
+| `picture` | 0.73 GB | 32.36 s | 15 s | 0.5 GB |
+
+Codex ran the [laptop check](results/laptop_quick_start.json) on 27 December 2026 using four logical CPUs on a Linux laptop with an Intel Core i7-12650H. The cloud timings used two cores on a shared four-core machine. Download times depend on your connection.
+
+</details>
+
+### Read the repair in Python
+
+The patch stores the mask. The reader builds repaired chunks as you request them, so you can inspect slice 4400 without writing the whole volume to disk.
 
 ```python
 from maskmend.reader import open_repaired
-vol = open_repaired("patches/PHerc1667-7.91um.npz")   # a normal zarr group, all levels
-sl = vol["0"][4400, 1000:2000, 1000:2000]             # only zeros in the published volume
-print((sl > 0).mean())                                # 0.989
+
+volume = open_repaired("patches/PHerc1667-7.91um.npz")
+patch = volume["0"][4400, 1000:2000, 1000:2000]
+print((patch > 0).mean())  # About 0.989, up from zero in the published volume
 ```
 
-[DETAILS.md](DETAILS.md#use-the-overlay) shows how to write and check the repaired chunks on disk, repair all slabs, and use another volume.
+To repair every gap, omit `--z`. The [overlay guide](DETAILS.md#use-the-overlay) covers writing chunks to disk, verifying them and opening the result in other tools. Use an overlay if you need exact values at pyramid levels 2 and above.
 
-## What is blank
+## Affected scans
 
-| Volume | Slices without the scroll (level-0 z) | Where | Papyrus in the slab | Share of the scroll | Border error, p95 |
-|---|---|---|---|---|---|
-| PHerc. 1667, 7.91 µm | 0 to 1917 | start of the scroll | 1.342 cm³ | 15.0 % | 495 µm |
-|  | 4222 to 4605 | middle | 0.336 cm³ | 3.8 % | 298 µm |
-|  | 10366 to 11172 | end of the scroll | 0.180 cm³ | 2.0 % | 495 µm (see Limits) |
-| | **together** | | **1.859 cm³** | **20.7 %** | |
-| PHerc. 332, 7.91 µm | 0 to 381, 9342 to 9776 | both tips of the scroll | 0.091 cm³ | **0.8 %** | 525 µm |
-| PHerc. 1667, 3.24 µm | [6 thin slabs](DETAILS.md#the-thin-slabs) | two near the start, four in the middle | 0.354 cm³ | **5.2 %** | 365 µm |
+Slice numbers below include both endpoints at full resolution. The percentages estimate how much of each scroll falls inside the gaps.
 
-Papyrus: volume above a [gray threshold](DETAILS.md#papyrus-volume) of the *original* scan, inside the scroll outline of the 2.4 µm scan. Border error: see the next section.
+| Scroll | Resolution | Missing slices | Estimated papyrus | Share |
+|---|---:|---|---:|---:|
+| PHerc. 1667 | 7.91 µm | 0–1917 (start) | 1.342 cm³ | 15.0 % |
+| | | 4222–4605 (middle) | 0.336 cm³ | 3.8 % |
+| | | 10366–11172 (end) | 0.180 cm³ | 2.0 % |
+| | | **All three gaps** | **1.859 cm³** | **20.7 %** |
+| PHerc. 332 | 7.91 µm | 0–381 and 9342–9776 (both tips) | 0.091 cm³ | **0.8 %** |
+| PHerc. 1667 | 3.24 µm | [Six thin gaps](DETAILS.md#the-thin-slabs) | 0.354 cm³ | **5.2 %** |
 
-The cuts in PHerc. 1667 lie on exact multiples of the batch length of the mask. So we think that the mask program lost the scroll in whole batches. This is support, not proof; only the team can confirm it ([evidence](DETAILS.md#is-it-a-defect-or-cut-on-purpose)).
+We counted material above a [brightness threshold](DETAILS.md#papyrus-volume) in the original scan, inside the outline from the 2.4 µm scan. Totals use unrounded measurements. The gaps in PHerc. 1667 line up with [masking batch boundaries](DETAILS.md#is-it-a-defect-or-cut-on-purpose). Only the team that ran the masking job can confirm the cause.
 
-## How good is the rebuilt mask?
+## How close is the repair?
 
-We blanked intact slabs, rebuilt them, and compared the result with the published mask. Settings were chosen on other slabs, except for PHerc. 332.
+We hid 46 intact sections, rebuilt their masks and compared them with the published masks. For a 3 mm gap in PHerc. 1667, the repair cut away **0.25%** of the papyrus on average. Interpolating between the two intact edges cut away **0.76%**.
 
-| Volume | Kind of slab | Test slabs | Method | Papyrus lost | Extra | Border error, mean | Border error, p95 | IoU |
-|---|---|---|---|---|---|---|---|---|
-| PHerc. 1667, 7.91 µm | closed, 3.0 mm | 12 | **this tool** | 0.25 % | 0.35 % | 93 µm | 298 µm | 0.978 |
-| PHerc. 1667, 7.91 µm | closed, 3.0 mm | 12 | interpolation between the good slices | 0.76 % | 0.22 % | 140 µm | 434 µm | 0.969 |
-| PHerc. 1667, 7.91 µm | open end, 9 to 15 mm | 4 | **this tool** | 0.33 % | 0.19 % | 153 µm | 495 µm | 0.966 |
-| PHerc. 332, 7.91 µm | open end, 3.0 mm | 6 | **this tool** (two other scans) | 0.13 % | 0.54 % | 131 µm | 525 µm | 0.969 |
-| PHerc. 1667, 3.24 µm | closed, 0.4 to 1.7 mm | 24 | **this tool** | 0.75 % | 0.34 % | 121 µm | 365 µm | 0.974 |
-| PHerc. 1667, 3.24 µm | closed, 0.4 to 1.7 mm | 24 | interpolation between the good slices | 0.91 % | 0.32 % | 136 µm | 416 µm | 0.971 |
+![Four repair methods on 12 hidden sections of PHerc. 1667. Maskmend lost the least papyrus and had the smallest 95th-percentile border error.](figures/holdout_7um.png)
 
-Papyrus lost: papyrus that the repair cuts away. Extra: bright material outside the published mask that it keeps. p95: 95 % of the border of a slice lies closer than this (mean over the slices).
+Each dot represents one hidden section. Shorter bars are better. The published masks are the reference here, so the test measures how well we can reproduce them.
 
-- In the thin slabs at 3.24 µm, simple interpolation is almost as good as our method. At open ends, interpolation is not possible, and the gain over the outline of the other scan alone is small (p95 495 against 531 µm).
-- **On PHerc. 332, a simpler method has a better border than ours:** the 3.24 µm scan alone has a border error of 358 µm (p95, IoU 0.975), our joined mask 525 µm (IoU 0.969). The median slice is equal (316 µm). The mean is worse mostly because of one of the 36 slices (z 416, beside the blank start): there our mask also covers the empty space inside the roll. We still join two scans: this loses less papyrus, and in the real blank start the 3.24 µm mask follows a wrong object. This choice has no separate test.
-- [DETAILS.md](DETAILS.md#hold-out-all-methods) has all methods and the numbers of our first version.
+<details>
+<summary>All 46 test sections, including the cases where simpler methods work well</summary>
 
-**Voxel values:** outside the slabs, the published voxels are copied. Inside, they follow the published formula. In 18 rebuilt chunks of intact slabs, 34 of 37.7 million voxels differ from the published ones, for a reason that cannot occur in the repair ([details](DETAILS.md#voxel-check)).
+A closed gap has intact slices on both sides. At an open end only one side is available. We chose settings on separate sections for PHerc. 1667. PHerc. 332 had no separate tuning set.
 
-## What it changes
+| Scroll and gap | Count | Method | Papyrus lost | Extra | Mean error | p95 error | IoU |
+|---|---:|---|---:|---:|---:|---:|---:|
+| 1667 · 7.91 µm · closed | 12 | maskmend | 0.25 % | 0.35 % | 93 µm | 298 µm | 0.978 |
+| | 12 | Interpolation | 0.76 % | 0.22 % | 140 µm | 434 µm | 0.969 |
+| 1667 · 7.91 µm · end | 4 | maskmend | 0.33 % | 0.19 % | 153 µm | 495 µm | 0.966 |
+| 332 · 7.91 µm · end | 6 | maskmend | 0.13 % | 0.54 % | 131 µm | 525 µm | 0.969 |
+| 1667 · 3.24 µm · closed | 24 | maskmend | 0.75 % | 0.34 % | 121 µm | 365 µm | 0.974 |
+| | 24 | Interpolation | 0.91 % | 0.32 % | 136 µm | 416 µm | 0.971 |
 
-- **Labels** ([`stos`](https://huggingface.co/buckets/scrollprize/datasets/tree/stos) data set): 43,825 of 432,544 public ink-stroke points (10.1 %) lie on zeros in the published volume, 0.0 % after the repair (118 of 1,349 strokes).
-- **Surfaces:** 19 public surfaces cross the blank slabs with 284 cm² (of 1,345 cm²). The published volume shows nothing of it, the repaired volume 209 cm² (73 %; outside the slabs the published mask shows 86 %). The rest stays blank mostly because the traced surfaces run on outside the scroll. Of 96 random points there, 75 lie in air, 20 on the smooth wrapping film or another solid block, and 1 on papyrus (judged by eye by the AI assistant that wrote this tool).
-  A [second AI review of the first 24 points](results/still_blank_review_24.csv) agreed on all 24 labels (21 air, 3 film). That reviewer had already seen the first nine labels. The owner of this repository also judged these 24 points by eye and agreed with all 24 labels. No person has checked the other 72 points.
-- **Ink map:** one public ink model on one window of surface w018. The rule for the window was written, and corrected once, before we saw any ink map ([details](DETAILS.md#the-ink-map)). Inside the slab, the average precision against the public ink label is 0.234 for the published volume (chance is 0.28), 0.685 for the repaired volume and 0.683 for the unmasked original.
+**Extra** measures bright material retained outside the published mask. **p95** is the 95th percentile of the distance between borders on each slice, averaged over slices. **IoU** measures overlap between masks, with 1 meaning a perfect match.
 
-**Why not simply use the unmasked original?** You can, if you know about the fault. The repair is not better than the original. It makes the volume complete that the official data browser lists and that existing programs use ([more](DETAILS.md#why-not-use-the-unmasked-original)).
+- For thin gaps at 3.24 µm, interpolation came close. At open ends of PHerc. 1667, using the other scan's outline alone gave a p95 error of 531 µm, close to 495 µm after adjustment.
+- For **PHerc. 332**, the 3.24 µm scan alone has a border error of 358 µm (p95, IoU 0.975). Combining two scans gave 525 µm, mostly because the mask included empty space inside the roll on slice 416. We kept the combined mask because it lost less papyrus and the single scan followed the wrong object at the actual tip. That choice still needs a separate test.
 
-Old results are not damaged: the public ink maps come from finer scans, and to read PHerc. 1667 itself, use the 2.4 µm scan. The 7.91 µm volume matters as training data with labels, close to the resolution of most unread scrolls.
+[Compare all methods and gap widths](DETAILS.md#hold-out-all-methods)
 
-## Other repairs of the same fault
+</details>
 
-Three other projects appeared between 25 and 27 December 2026. We made `maskmend` without them. This table follows their READMEs of 28 December 2026; we did not run their code.
+## What changes for ink detection?
 
-| Project | What it gives | Scroll border in the blank slices | Blank scroll ends and PHerc. 332 |
-|---|---|---|---|
-| **maskmend** | the complete volume as one zarr, for 3 volumes | estimated for every blank slice, from another scan | yes: 17 of the 20.7 percentage points at 7.91 µm are at the ends |
-| [pherc1667-bands](https://github.com/ckchmod/pherc1667-bands) (ckchmod, 25 December) | a zarr overlay for the five inner bands of PHerc. 1667 | left blank where it is uncertain | not mentioned |
-| [pherc1667-profiles](https://github.com/NicholasWierenga/vesuvius-pherc1667-profiles) (NicholasWierenga) | voxel profiles along six public traces; builds on pherc1667-bands | left blank where it is uncertain | not mentioned |
-| [pherc1667-rescue](https://github.com/sqa2022/pherc1667-rescue) (sqa2022, 27 December) | crops and surface profiles in the five inner bands | a careful rule at chosen places near the border | not mentioned |
+PHerc. 1667 has public ink labels at a resolution close to that of many unread scrolls. That's what makes the 7.91 µm scan useful for training. For reading PHerc. 1667 itself, use the finer 2.4 µm scan.
 
-**Which one to use?** If you need only the inside of the five bands and no wrong voxel at the border, use pherc1667-bands or pherc1667-rescue: with their careful settings they report no or almost no wrong voxels in their tests, and they leave a part of the border blank. Our outline covers the whole slice, but it is an estimate: it also keeps some material outside the published mask (0.13 to 0.75 % of the papyrus lost, 0.19 to 0.54 % extra in the tests above). If you need the scroll ends, PHerc. 332 or a complete volume, use `maskmend`.
+In the [stos dataset](https://huggingface.co/buckets/scrollprize/datasets/tree/stos), 43,825 of 432,544 public ink-stroke points (10.1 %) fell on zeros. Every affected point was in the middle gap (118 of 1,349 strokes). The [share of points on zeros](results/stos_7um_summary.csv) fell to 0.0 % after the repair.
+
+We ran [the same ink model](DETAILS.md#the-ink-map) on a 9.5 × 9.5 mm window of surface w018. Inside the gap, average precision is 0.234 for the published volume, 0.685 for the repaired volume and 0.683 for the unmasked original. Chance is 0.28. The training data included this scroll, and models helped produce the label. These scores tell us how the three inputs compare on this window.
+
+<details>
+<summary>Why some traced surfaces still look blank</summary>
+
+We started with 284 cm² (of 1,345 cm²) hidden by the gaps across 19 public surfaces. The repair revealed 209 cm² (73 %). Some traces extend beyond the edge of the scroll.
+
+An AI assistant classified [96 random points](results/still_blank_7um.csv) that stayed blank. Of those, 75 lie in air, 20 on the smooth wrapping film or another solid block, and 1 on papyrus.
+
+The repository owner checked the first 24 points by eye and agreed with all 24 labels. A [second AI review](results/still_blank_review_24.csv) also agreed, although the reviewer had seen nine labels beforehand. The remaining 72 points have had no human review.
+
+</details>
 
 ## Limits
 
-- The rebuilt mask is an estimate, tested against the published mask and not against a hand-made truth. A new run of the failed batches by the team would be better.
-- **The last slices of the 7.91 µm volume are weak.** A separate mask (3.24 µm scan) agrees with the rebuilt one with IoU 0.96 at z 10368, but only 0.64 to 0.83 from z 10624 on. 0.5 % of the papyrus of the scroll lies there. Check these slices by eye before you use them.
-- We wrote the full middle slab of PHerc. 1667 at 7.91 µm and checked every chunk of it. Of the other slabs we checked random samples only; the full output is too large for our machine ([numbers](DETAILS.md#voxel-check)).
-- The ink label is partly made with models, and the ink model was trained on this scroll. So the average precision only compares three inputs.
-- In PHerc. 332 only the two tips are blank; no layer is missing inside the scroll, as nerln wrote. No public surface crosses the tips, so we show no effect there.
-- Of 77 public masked volumes, 16 others show a sudden change of the mask area. They have no public original, so we cannot say if papyrus is missing there ([list](results/public_volume_scan.csv)).
+- **Check the far end of PHerc. 1667 by eye.** At 7.91 µm, overlap with a separate mask drops from 0.96 at slice 10368 to 0.64–0.83 from slice 10624 onward. This region holds about 0.5% of the papyrus.
+- We [verified every written chunk](results/overlay_check_PHerc1667-7.91um.json) in the middle gap and sampled the other gaps. In a separate [reconstruction check](DETAILS.md#voxel-check) on intact sections, 34 of 37.7 million voxels differ because very dark cells rounded to zero. Outside the gaps the tool copies the published values directly.
+- Only the tips of PHerc. 332 are blank. No public surface crosses them. A [survey of 77 volumes](results/public_volume_scan.csv) found 16 other abrupt changes in mask area, but without the originals we can't tell whether papyrus is missing.
+
+## Other repairs of the same fault
+
+[nerln reported the blank bands](https://github.com/ScrollPrize/villa/issues/3146) on 25 December 2026 and suggested masking the original scans again. Several groups worked on the problem independently.
+
+If you're working inside the five inner bands of PHerc. 1667 and would prefer to leave uncertain edges blank, start with [pherc1667-bands](https://github.com/ckchmod/pherc1667-bands) for a Zarr overlay or [pherc1667-rescue](https://github.com/sqa2022/pherc1667-rescue) for crops and profiles. [pherc1667-profiles](https://github.com/NicholasWierenga/vesuvius-pherc1667-profiles) builds on the overlay to sample six public traces.
+
+Use `maskmend` when you need the scroll ends, PHerc. 332 or a complete volume. It estimates the border on every missing slice, so some material outside the scroll can slip through. This comparison is based on the projects' READMEs as of 28 December 2026. We haven't run their code.
 
 ## Licence and data
 
-Code, texts and tables of numbers: MIT ([LICENSE](LICENSE), [NOTICE.md](NOTICE.md)). **The scan data are not part of this package.** The official catalog gives two licences for the scans that the program reads:
+The [MIT licence](LICENSE) covers the code, text and numerical tables. See [NOTICE.md](NOTICE.md) for attribution. The repository contains no scan data. **Do not share or host generated patches, overlays or pictures without written approval from the Vesuvius Challenge.**
 
-| Scans | Licence |
-|---|---|
-| 7.91 µm and 3.24 µm, both scrolls | [EduceLab Data License](https://dl.ash2txt.org/LICENSE.txt); you must accept it before you use the data |
-| 2.4 µm, both scrolls | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+The 7.91 µm and 3.24 µm scans use the [EduceLab Data License](https://dl.ash2txt.org/LICENSE.txt). The 2.4 µm scans use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The Vesuvius Challenge provided the masks, registrations, surfaces, labels and [ink_9um model](https://huggingface.co/scrollprize/ink_9um).
 
-Patches, overlays and pictures are made from both kinds, so we follow the stricter one: do not share or host these files without the written approval of the Vesuvius Challenge.
+Parsons, S., Parker, C. S., Chapman, C., Hayashida, M., & Seales, W. B. (2023). *EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri using X-ray CT.* [arXiv:2304.02084](https://doi.org/10.48550/arXiv.2304.02084)
 
-Data: Parsons, S., Parker, C. S., Chapman, C., Hayashida, M., & Seales, W. B. (2023). *EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri using X-ray CT.* [arXiv:2304.02084](https://doi.org/10.48550/arXiv.2304.02084). First report of the fault: nerln. Masks, registrations, surfaces, labels and the [`ink_9um`](https://huggingface.co/scrollprize/ink_9um) model: Vesuvius Challenge. Made with AI assistance. Scripts for all numbers: `experiments/make_all.sh`. Raw tables: `results/`.
+[Method and checks](DETAILS.md) · [Experiment script](experiments/make_all.sh) · [Raw results](results/)
+
+This project was developed with AI assistance.
